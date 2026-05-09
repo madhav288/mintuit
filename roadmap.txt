@@ -1,0 +1,12 @@
+1. View more than 6 months of spending overview.
+This is possible with the URL parameter changegs
+
+2. 
+
+
+Release checklist:
+
+1. Overview at the top
+2. Label prefixes
+3. Add Fees
+4. 

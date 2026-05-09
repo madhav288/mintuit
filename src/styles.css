@@ -1,0 +1,162 @@
+/* Sidebar Styles */
+:root {
+  --sidebar-bg: rgba(18, 20, 28, 0.85); /* Dark transparent */
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --text-primary: #f7fafc;
+  --text-secondary: #a0aec0;
+  --accent-color: #63b3ed;
+  --accent-hover: rgba(99, 179, 237, 0.15);
+  --item-bg: rgba(255, 255, 255, 0.03);
+  --item-border: rgba(255, 255, 255, 0.04);
+}
+
+.ck-helper-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 280px;
+  height: 100vh;
+  background-color: var(--sidebar-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-right: 1px solid var(--sidebar-border);
+  z-index: 10000;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.5);
+  overflow-y: auto;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Custom Scrollbar */
+.ck-helper-sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+.ck-helper-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.ck-helper-sidebar::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+}
+.ck-helper-sidebar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.ck-helper-sidebar-header {
+  padding: 24px 20px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--sidebar-border);
+  background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 100%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  letter-spacing: -0.5px;
+}
+
+/* Header icon */
+.ck-helper-sidebar-header svg {
+  width: 24px;
+  height: 24px;
+  color: var(--accent-color);
+  filter: drop-shadow(0 0 8px rgba(99, 179, 237, 0.4));
+}
+
+.ck-helper-sidebar-nav {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Section Headers */
+.ck-helper-section-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  margin-top: 16px;
+  margin-bottom: 8px;
+  padding-left: 4px;
+}
+.ck-helper-section-title:first-child {
+  margin-top: 0;
+}
+
+.ck-helper-nav-link {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  padding: 6px 12px !important;
+  color: var(--text-primary);
+  text-decoration: none;
+  background-color: var(--item-bg);
+  border: 1px solid var(--item-border);
+  border-radius: 6px !important;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  font-size: 13px !important;
+  font-weight: 500;
+  white-space: nowrap !important;
+  height: auto !important;
+  min-height: 32px !important;
+}
+
+.ck-helper-nav-link span {
+  display: inline-block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+}
+
+.ck-helper-nav-icon {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 18px !important;
+  height: 18px !important;
+  color: var(--text-secondary);
+  transition: color 0.3s ease;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.ck-helper-nav-icon svg {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+}
+
+.ck-helper-nav-link:hover {
+  background-color: var(--accent-hover);
+  border-color: rgba(99, 179, 237, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.ck-helper-nav-link:hover .ck-helper-nav-icon {
+  color: var(--accent-color);
+}
+
+.ck-helper-nav-link:active {
+  transform: translateY(0);
+}
+
+/* Adjust main content to accommodate sidebar */
+body.ck-helper-sidebar-active {
+  margin-left: 280px !important;
+}
+
+/* Ensure sidebar doesn't interfere with Credit Karma's header */
+body.ck-helper-sidebar-active header {
+  margin-left: 280px !important;
+  width: calc(100% - 280px) !important;
+}
+
+
